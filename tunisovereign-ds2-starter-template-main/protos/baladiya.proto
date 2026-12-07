@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package baladiya;
+
+service BaladiyaTelemetry {
+  rpc StreamReadings(stream MunicipalReading)
+      returns (IngestionSummary);
+}
+
+message MunicipalReading {
+  string event_id = 1;
+  int64 milestone_id = 2;
+  string observed_at = 3;
+  double observed_progress = 4;
+  double simulated_disbursed_percent = 5;
+  double latitude = 6;
+  double longitude = 7;
+  bool ground_truth_anomaly = 8;
+  string scenario = 9;
+}
+
+message IngestionSummary {
+  int32 accepted = 1;
+  int32 duplicates = 2;
+  string message = 3;
+}
